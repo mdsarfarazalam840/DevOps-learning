@@ -6,7 +6,7 @@ WORKDIR /app
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 # copy package manifests and install deps (cached)
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json ./
 RUN npm ci --production=false
 
 # copy source
@@ -16,7 +16,7 @@ COPY . .
 # e.g. RUN npm run build
 
 # Stage 2: runtime
-FROM node:18-alpine
+FROM node:18-alpine AS runtime
 WORKDIR /app
 
 # create non-root user and use it
